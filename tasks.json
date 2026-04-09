@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build (OpenMP + MPI only)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd '/c/Users/Dell/Desktop/EPIDEMIC_SIM' && g++ -fopenmp -std=c++17 main.cpp -I./include -lsfml-graphics -lsfml-window -lsfml-system -lmsmpi -o epidemic_sim.exe && echo '=== BUILD SUCCESS (no GPU) ==='"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build (OpenMP + MPI + OpenCL GPU)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd '/c/Users/Dell/Desktop/EPIDEMIC_SIM' && g++ -fopenmp -std=c++17 -DCL_AVAILABLE main.cpp -I./include -lsfml-graphics -lsfml-window -lsfml-system -lmsmpi -lOpenCL -o epidemic_sim.exe && echo '=== BUILD SUCCESS (with GPU) ==='"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run (1 process)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd '/c/Users/Dell/Desktop/EPIDEMIC_SIM' && export PATH=$PATH:'/c/Program Files/Microsoft MPI/Bin' && mpiexec -n 1 ./epidemic_sim.exe"
+            ],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run (4 processes)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd '/c/Users/Dell/Desktop/EPIDEMIC_SIM' && export PATH=$PATH:'/c/Program Files/Microsoft MPI/Bin' && mpiexec -n 4 ./epidemic_sim.exe"
+            ],
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}
